@@ -14,7 +14,7 @@ import {
   Wallet,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Avatar } from "primereact/avatar";
 import { Badge } from "primereact/badge";
 import { Menu } from "primereact/menu";
@@ -68,16 +68,21 @@ const currentUser = {
   email: "philip.elyo@gmail.com",
 };
 
-const userMenuItems: MenuItem[] = [
-  { label: "Mi cuenta", icon: "pi pi-user" },
-  { label: "Configuración", icon: "pi pi-cog" },
-  { separator: true },
-  { label: "Cerrar sesión", icon: "pi pi-sign-out" },
-];
-
 export function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const userMenuRef = React.useRef<Menu>(null);
+
+  const userMenuItems: MenuItem[] = [
+    { label: "Mi cuenta", icon: "pi pi-user" },
+    { label: "Configuración", icon: "pi pi-cog" },
+    { separator: true },
+    {
+      label: "Cerrar sesión",
+      icon: "pi pi-sign-out",
+      command: () => router.push("/login"),
+    },
+  ];
 
   return (
     <Sidebar>

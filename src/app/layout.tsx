@@ -4,10 +4,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "primeicons/primeicons.css";
 
-import { AppSidebar } from "@/components/app-sidebar";
 import { InlineScript } from "@/components/inline-script";
 import { PrimeSSRProvider } from "@/components/prime-provider";
-import { SidebarInset, SidebarProvider } from "@/components/layout/sidebar";
 
 const inter = localFont({
   variable: "--font-inter",
@@ -53,12 +51,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full">
-        <PrimeSSRProvider>
-          <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset>{children}</SidebarInset>
-          </SidebarProvider>
-        </PrimeSSRProvider>
+        <PrimeSSRProvider>{children}</PrimeSSRProvider>
       </body>
     </html>
   );
